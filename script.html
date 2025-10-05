@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meteor Calculator</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; padding: 20px; }
+        label { display: block; margin-top: 10px; }
+        button { margin-top: 15px; }
+        #output { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Meteor Impact & Diameter Calculator</h1>
+
+    <label>Speed (km/h): <input id="speed" type="number" /></label>
+    <label>Mass (kg): <input id="mass" type="number" /></label>
+    <label>Volume (m³): <input id="volume" type="number" /></label>
+    <label>Choose from the following Biomes:
+        <select id="biome">
+            <option value="">--Select Biome--</option>
+            <option value="Ocean">Ocean</option>
+            <option value="Taiga">Taiga</option>
+            <option value="Desert">Desert</option>
+            <option value="Grassland">Grassland</option>
+            <option value="Tropical Rainforest">Tropical Rainforest</option>
+            <option value="Tundra">Tundra</option>
+            <option value="Temperate Forest">Temperate Forest</option>
+            <option value="Chaparral">Chaparral</option>
+            <option value="Freshwater">Freshwater</option>
+            <option value="Coral Reef">Coral Reef</option>
+        </select>
+    </label>
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="output"></div>
+
+    <script>
+        function calculate() {
+            const speed = parseFloat(document.getElementById("speed").value);
+            const mass = parseFloat(document.getElementById("mass").value);
+            const volume = parseFloat(document.getElementById("volume").value);
+
+            if (isNaN(speed) || isNaN(mass) || isNaN(volume) || volume === 0) {
+                document.getElementById("output").innerHTML = "Please enter valid numbers.";
+                return;
+            }
+
+            const density = mass / volume;
+            const impactEnergy = 0.5 * mass * Math.pow(speed / 3.6, 2);
+            const radius = Math.cbrt((3 * volume) / (4 * Math.PI));
+            const diameter = 2 * radius;
+
+            let verdict = "";
+            let mitigation = "";
+            const biome = document.getElementById("biome").value;
+
+            let biome_effect = "";
+            if (
+                impactEnergy >= 2.24e32 &&
+                diameter >= 1000000
+            ) {
+                switch (biome) {
+                    case "Ocean":
+                        biome_effect = "The ocean would instantly vaporize, sending superheated steam into space and erasing all marine life.";
+                        break;
+                    case "Taiga":
+                        biome_effect = "Taiga forests would be obliterated, leaving a molten wasteland.";
+                        break;
+                    case "Desert":
+                        biome_effect = "Deserts would be glassed over, with shockwaves fracturing the planet's crust beneath.";
+                        break;
+                    case "Grassland":
+                        biome_effect = "Grasslands would be incinerated, and the impact would trigger global tectonic upheaval.";
+                        break;
+                    case "Tropical Rainforest":
+                        biome_effect = "Rainforests would be vaporized, releasing toxic gases and ending all biodiversity in the region.";
+                        break;
+                    case "Tundra":
+                        biome_effect = "Tundra would melt and boil, releasing ancient gases and destabilizing the planet's rotation.";
+                        break;
+                    case "Temperate Forest":
+                        biome_effect = "Temperate forests would be annihilated, with shockwaves flattening continents.";
+                        break;
+                    case "Chaparral":
+                        biome_effect = "Chaparral regions would be erased, and the impact would ignite the atmosphere.";
+                        break;
+                    case "Freshwater":
+                        biome_effect = "Freshwater bodies would evaporate instantly, and the crater would reach the mantle.";
+                        break;
+                    case "Coral Reef":
+                        biome_effect = "Coral reefs would be pulverized, and the ocean basin would collapse inward.";
+                        break;
+                    default:
+                        biome_effect = "No biome selected or unknown biome.";
+                }
+                verdict = "Earth would be shattered by this meteor.<br>" +
+                          "The planet’s crust and mantle would be vaporized, atmosphere stripped away, and all life extinguished.<br>" +
+                          `<strong>Biome Impact:</strong> ${biome_effect}`;
+                mitigation = "No mitigation is feasible. Focus shifts to preserving human knowledge in off-planet archives, initiating interstellar evacuation protocols (if available), and deploying autonomous probes to record Earth's final moments.";
+                asteroid_classification = "Moon/Planet-Sized Asteroid";
+            } else if (
+                impactEnergy >= 1e25 &&
+                diameter >= 10000
+            ) {
+                switch (biome) {
+                    case "Ocean":
+                        biome_effect = "A colossal tsunami would engulf continents, and ocean chemistry would be altered for centuries.";
+                        break;
+                    case "Taiga":
+                        biome_effect = "Taiga would burn for months, releasing smoke that blocks sunlight and triggers a deep freeze.";
+                        break;
+                    case "Desert":
+                        biome_effect = "Desert sands would be thrown into the stratosphere, causing global cooling and acid rain.";
+                        break;
+                    case "Grassland":
+                        biome_effect = "Grasslands would be buried under ash, and food chains would collapse worldwide.";
+                        break;
+                    case "Tropical Rainforest":
+                        biome_effect = "Rainforest canopies would ignite, and the region would become a barren wasteland.";
+                        break;
+                    case "Tundra":
+                        biome_effect = "Tundra permafrost would thaw, flooding the region and releasing greenhouse gases.";
+                        break;
+                    case "Temperate Forest":
+                        biome_effect = "Temperate forests would be flattened, and the impact would trigger mass extinctions.";
+                        break;
+                    case "Chaparral":
+                        biome_effect = "Chaparral would be scorched, and the region would suffer landslides and erosion.";
+                        break;
+                    case "Freshwater":
+                        biome_effect = "Freshwater lakes would boil, and toxic runoff would poison downstream ecosystems.";
+                        break;
+                    case "Coral Reef":
+                        biome_effect = "Coral reefs would be shattered, and ocean currents would be disrupted for decades.";
+                        break;
+                    default:
+                        biome_effect = "No biome selected or unknown biome.";
+                }
+                verdict = "This impact would cause global devastation.<br>" +
+                          "Massive earthquakes, firestorms, and a years-long impact winter would follow. Most life would be wiped out.<br>" +
+                          `<strong>Biome Impact:</strong> ${biome_effect}`;
+                mitigation = "Initiate global emergency protocols: deploy nuclear deflection or gravity tractor missions years in advance, establish deep-earth bunkers with biosphere support, coordinate international food and medical reserves, and launch space-based observatories to track trajectory and fragmentation options.";
+                asteroid_classification = "State-Sized Asteroid";
+            } else if (
+                impactEnergy >= 1e22 &&
+                diameter >= 1000
+            ) {
+                switch (biome) {
+                    case "Ocean":
+                        biome_effect = "A massive wave would devastate coastlines, and marine life would suffer mass die-offs.";
+                        break;
+                    case "Taiga":
+                        biome_effect = "Taiga trees would be flattened, and local species would face extinction from fire and cold.";
+                        break;
+                    case "Desert":
+                        biome_effect = "Desert wildlife would perish, and the crater would become a new geological landmark.";
+                        break;
+                    case "Grassland":
+                        biome_effect = "Grassland soils would be sterilized, and migratory animals would lose their habitats.";
+                        break;
+                    case "Tropical Rainforest":
+                        biome_effect = "Rainforest species would be wiped out, and the region would become a toxic swamp.";
+                        break;
+                    case "Tundra":
+                        biome_effect = "Tundra would be scarred by a deep crater, and local climate would shift abruptly.";
+                        break;
+                    case "Temperate Forest":
+                        biome_effect = "Temperate forests would lose most trees, and rivers would be rerouted by the blast.";
+                        break;
+                    case "Chaparral":
+                        biome_effect = "Chaparral would be consumed by fire, and erosion would reshape the landscape.";
+                        break;
+                    case "Freshwater":
+                        biome_effect = "Freshwater habitats would be destroyed, and fish populations would collapse.";
+                        break;
+                    case "Coral Reef":
+                        biome_effect = "Coral reefs would be buried under debris, and water clarity would drop for years.";
+                        break;
+                    default:
+                        biome_effect = "No biome selected or unknown biome.";
+                }
+                verdict = "Regional destruction with global consequences.<br>" +
+                          "Tsunamis, atmospheric dust, and climate disruption could lead to mass extinctions.<br>" +
+                          `<strong>Biome Impact:</strong> ${biome_effect}`;
+                mitigation = "Deploy kinetic impactor or laser ablation missions to alter trajectory. Evacuate vulnerable zones, especially coastlines. Activate global early-warning systems, reinforce infrastructure, and prepare for climate anomalies through agricultural and energy resilience planning.";
+                asteroid_classification = "City-Sized Asteroid";
+            } else {
+                switch (biome) {
+                    case "Ocean":
+                        biome_effect = "A local tsunami would occur, but marine ecosystems would recover within decades.";
+                        break;
+                    case "Taiga":
+                        biome_effect = "Taiga would suffer localized fires, but most wildlife would survive.";
+                        break;
+                    case "Desert":
+                        biome_effect = "A new crater would form, but desert life would adapt quickly.";
+                        break;
+                    case "Grassland":
+                        biome_effect = "Grassland would be scorched, but regrowth would begin within a few seasons.";
+                        break;
+                    case "Tropical Rainforest":
+                        biome_effect = "Rainforest canopy would be damaged, but biodiversity would remain mostly intact.";
+                        break;
+                    case "Tundra":
+                        biome_effect = "Tundra would see minor thawing, but permafrost would remain stable.";
+                        break;
+                    case "Temperate Forest":
+                        biome_effect = "Temperate forest would lose some trees, but the ecosystem would recover.";
+                        break;
+                    case "Chaparral":
+                        biome_effect = "Chaparral would experience small fires, but erosion would be minimal.";
+                        break;
+                    case "Freshwater":
+                        biome_effect = "Freshwater lakes would be disturbed, but aquatic life would rebound.";
+                        break;
+                    case "Coral Reef":
+                        biome_effect = "Coral reefs would be damaged locally, but surrounding areas would remain healthy.";
+                        break;
+                    default:
+                        biome_effect = "No biome selected or unknown biome.";
+                }
+                verdict = "Earth would survive this impact.<br>" +
+                          "Local damage may occur, but life and planetary systems would remain intact.<br>" +
+                          `<strong>Biome Impact:</strong> ${biome_effect}`;
+                mitigation = "Monitor object via space surveillance networks. Issue localized alerts, prepare emergency services, and consider small-scale deflection or fragmentation missions if trajectory intersects populated areas.";
+                asteroid_classification = "Small Asteroid";
+            }
+
+            
+            
+            document.getElementById("output").innerHTML =
+                `Density:  ${density.toFixed(2)} kg/m³<br>` +
+                `Impact Energy: ${impactEnergy.toExponential(2)} Joules<br>` +
+                `Diameter: ${diameter.toFixed(4)} meters<br><br>` +
+                `<strong>Impact Assessment:</strong><br>${verdict}<br><br>` +
+                `<strong>Mitigation Tactics:</strong><br>${mitigation}`;
+        }
+    </script>
+</body>
+</html>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.154.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.154.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.154.0/examples/js/controls/OrbitControls.js"></script>
+
+
+
